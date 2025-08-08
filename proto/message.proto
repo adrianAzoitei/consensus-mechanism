@@ -1,0 +1,12 @@
+edition = "2023";
+
+package raft;
+
+message Message {
+  enum Method {
+    SET = 0;
+    GET = 1;
+    DELETE = 2;
+  }
+  int32 value = 1;
+}
