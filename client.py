@@ -1,6 +1,10 @@
 import socket
 import argparse
 from time import sleep
+import struct
+
+import random
+
 
 HOST = "127.0.0.1"  # The server's hostname or IP address
 PORT = 65432  # The port used by the server
@@ -17,7 +21,14 @@ if __name__ == "__main__":
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         s.connect((host, port))
         while True:
-            s.sendall(b"Hello, world")
+            msg_size = random.randint(1, 10)
+            msg = random.randbytes(msg_size)
+            msg = b"".join([struct.pack("<I", msg_size), msg])
+            print(msg.hex("-"))
+            print("sending...")
+            print()
+            s.sendall(msg)
             data = s.recv(1024)
-            print(f"Received {data!r}")
-            sleep(1)
+            print(f"Received {data.hex('-')}")
+            print()
+            sleep(5)
