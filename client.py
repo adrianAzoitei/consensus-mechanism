@@ -1,8 +1,10 @@
 import socket
 import argparse
 from time import sleep
-import struct
 
+from operations import OpType, Operation
+
+# import struct
 import random
 
 
@@ -21,9 +23,12 @@ if __name__ == "__main__":
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         s.connect((host, port))
         while True:
-            msg_size = random.randint(1, 10)
-            msg = random.randbytes(msg_size)
-            msg = b"".join([struct.pack("<I", msg_size), msg])
+            val = random.randint(1, 10)
+            op = Operation(OpType.SET, val)
+            msg = op.serialize()
+            # msg_size = random.randint(1, 10)
+            # msg = random.randbytes(msg_size)
+            # msg = b"".join([struct.pack("<I", msg_size), msg])
             print(msg.hex("-"))
             print("sending...")
             print()

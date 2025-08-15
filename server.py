@@ -42,7 +42,7 @@ class TCPServer:
         self.logger.info("Dequeueing messages...")
         while True:
             conn, item = self.queue.get()
-            self.logger.info(f"{conn}: {item.hex('-')}")
+            self.logger.info(f"{conn}: {item}")
             conn.sendall(item)
 
     def start(self):
