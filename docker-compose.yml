@@ -1,0 +1,78 @@
+version: "3.8"
+
+x-service-template: &service-template
+  build:
+    context: ./
+  volumes:
+    - ./config:/app/config:ro
+
+services:
+  service-1:
+    <<: *service-template
+    command:
+      [
+        "--id",
+        "1",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "54321",
+        "--loglevel",
+        "info",
+      ]
+
+  service-2:
+    <<: *service-template
+    command:
+      [
+        "--id",
+        "2",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "54321",
+        "--loglevel",
+        "info",
+      ]
+
+  service-3:
+    <<: *service-template
+    command:
+      [
+        "--id",
+        "3",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "54321",
+        "--loglevel",
+        "info",
+      ]
+
+  service-4:
+    <<: *service-template
+    command:
+      [
+        "--id",
+        "4",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "54321",
+        "--loglevel",
+        "info",
+      ]
+
+  service-5:
+    <<: *service-template
+    command:
+      [
+        "--id",
+        "5",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "54321",
+        "--loglevel",
+        "info",
+      ]

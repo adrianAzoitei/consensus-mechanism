@@ -1,0 +1,4 @@
+config/
+.git/
+__pycache__/
+Dockerfile
